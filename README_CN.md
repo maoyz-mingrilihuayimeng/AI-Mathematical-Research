@@ -2,6 +2,8 @@
 
 **埃尔德什–施特劳斯研究集** · [English](README.md) · [版本记录](RELEASES.md) · [引用信息](CITATION.cff)
 
+[![自动复核状态](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/actions/workflows/verify.yml) · [复核范围](.github/workflows/verify.yml)：六项研究的 Python 有限检查，以及 ES-001 已公开 Lean 命题的公理审计与内核重放。
+
 ## ES-001 · 第一个分母可以离 $r^2/4$ 多近？
 
 [![素数 r = 9349928570761 的前 40 个合法位移全部失败，第一个成功位移为 163，已通过 Lean 验证。](assets/es001.png)](ES-001/README_CN.md)

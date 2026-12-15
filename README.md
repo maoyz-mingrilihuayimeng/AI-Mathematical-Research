@@ -2,6 +2,8 @@
 
 **Erdős–Straus collection** · [中文](README_CN.md) · [Releases](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/releases) · [Citation](CITATION.cff)
 
+[![Verify research](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/actions/workflows/verify.yml) · [What runs](.github/workflows/verify.yml): Python checks for all entries and an axiom audit and kernel replay for the published ES-001 Lean statements.
+
 ## ES-001 · How close can the first denominator be to $r^2/4$?
 
 [![For the prime r = 9349928570761, all forty admissible shifts from 3 to 159 fail. The first success is 163, verified in Lean.](assets/es001.png)](ES-001/)
