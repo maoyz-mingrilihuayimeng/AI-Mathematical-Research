@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version you used. The accompanying research note is an AI-assisted manuscript."
+title: "ES-001: Unbounded minimal additive shifts for a family of prime squares in the Erdős–Straus equation"
+authors:
+  - name: "maoyz-mingrilihuayimeng"
+    website: "https://github.com/maoyz-mingrilihuayimeng"
+version: "0.1.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research"
+keywords:
+  - number theory
+  - Egyptian fractions
+  - quadratic reciprocity
