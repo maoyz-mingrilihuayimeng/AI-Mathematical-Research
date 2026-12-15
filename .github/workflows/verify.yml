@@ -1,0 +1,66 @@
+name: Verify research
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  finite:
+    name: Finite certificates and regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check finite data, including the negative control
+        run: python3 -B verify_all.py --extended
+      - name: Check that optimized Python rejects corrupted ES-001 inputs
+        run: python3 -B -O ES-001/test_verify.py
+
+  lean:
+    name: ES-001 Lean, axiom audit and kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '2'
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        working-directory: ES-001/lean
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install the pinned elan binary and project toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools=$(mktemp -d)
+          cd "$tools"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load only the pinned Mathlib imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' ./*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Compile, check expanded statements and replay the project modules
+        run: lake env sh check.sh
