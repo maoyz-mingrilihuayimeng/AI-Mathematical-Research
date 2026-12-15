@@ -1,53 +1,42 @@
 # AI Mathematical Research
 
-**Number theory · Research notes and reproducible computations** &nbsp; | &nbsp; [中文说明与证明](README_CN.md)
+**Erdős–Straus collection** · [中文](README_CN.md) · [Releases](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/releases) · [Citation](CITATION.cff)
 
-## ES-001 · Unbounded minimal additive shifts for a family of prime squares in the Erdős–Straus equation
+## ES-001 · How close can the first denominator be to $r^2/4$?
 
-[Read the paper (PDF)](ES-001/ES-001.pdf) · [LaTeX source](ES-001/main.tex) · [Certificate checker](ES-001/verify.py) · [Tests](ES-001/test_verify.py) · [Lean proof and replay](ES-001/lean/)
+[![For the prime r = 9349928570761, all forty admissible shifts from 3 to 159 fail. The first success is 163, verified in Lean.](assets/es001.png)](ES-001/)
 
-**Research manuscript · v0.2.0 · 15 December 2026.** A proposed absolute bound of 159 for the first successful shift fails: for the prime $r=9\,349\,928\,570\,761$, the exact minimum is **163**. In fact, the minimum can be arbitrarily large in the same restricted family.
+For a [specified family of primes](ES-001/README.md), fix $x=(r^2+A)/4$ and ask whether $4/r^2$ can be written as $1/x+1/y+1/z$ with positive integer denominators. The example above refutes a proposed uniform bound of 159 on the smallest successful shift. **Lean verifies the exact minimum 163**, including exclusion of every smaller shift without any search cutoff on $y,z$.
 
-**Lean 4.36.0 · Exact minimum 163.** [The main theorem](ES-001/lean/ES001.lean) proves membership in the specified family, rules out all earlier shifts without bounding the other denominators, and exhibits a solution at 163. [The audit](ES-001/lean/Audit.lean) restates the result directly in rational arithmetic and deduces the failure of the uniform bound 159. The period example and infinite-family result have separate evidence below.
+[Read the paper](ES-001/ES-001.pdf) · [View the Lean proof](ES-001/lean/ES001.lean) · [Audit the statement](ES-001/lean/Audit.lean) · [Reproduce it](ES-001/lean/)
 
-### What is being minimized?
+The paper also gives a written argument that these minima are unbounded. That argument and the period example are outside the Lean result. These notes concern restricted questions about the Erdős–Straus equation, not a solution of the full conjecture.
 
-Let $r$ be a prime congruent to 1 modulo 12 such that every prime divisor of $(r+3)/4$ is 1 modulo 3. For each positive shift $A\equiv3\pmod4$, fix the first denominator and ask whether the following equation has positive integer solutions $y,z$:
+## Explore the collection
 
-$$
-\frac{4}{r^2}=\frac{1}{x_A}+\frac{1}{y}+\frac{1}{z},\qquad x_A=\frac{r^2+A}{4}.
-$$
+| Note | Question and result | Evidence |
+| :--- | :--- | :--- |
+| [ES-001](ES-001/) | A prime square with exact minimum **163** | [Lean verification](ES-001/lean/verification.txt) of the counterexample · [paper](ES-001/ES-001.pdf) |
+| [ES-004](ES-004/) | How can two complementary indices enumerate the same solutions? | Proof manuscript · [2,363 solutions](ES-004/solutions.csv) checked by two enumerations |
+| [ES-005](ES-005/) | A 142-digit prime with one denominator shared across **22** consecutive positions | [Exact certificate](ES-005/first22.json) and [standalone checker](ES-005/verify.py) |
+| [ES-006](ES-006/) | Same residue but opposite outcomes at shift 59 | Data appendix · [2,065 pairs](ES-006/verify.py) and [the earlier-shift limitation](ES-006/earlier.csv) |
 
-The least successful $A$ is denoted by $A_{\min}(r)$. This question comes from the Tier 3 family of [CribaGIT's research sketch, revision `12fff3e37472`](https://github.com/CribaGIT/erdos-straus-solver/blob/12fff3e37472e978e95d35243fcd7a6c78ba859e/PROOF_SKETCH.md). The example lies outside the finite search range in that sketch. It challenges the proposed universal bound, **not the Erdős–Straus conjecture itself**.
+### Open drafts · feedback requested
 
-### Results and evidence
+These two entries contain proposed asymptotic arguments. The accompanying programs check arithmetic and finite models, **not the proposed theorems**.
 
-| Result | How to check it |
-| --- | --- |
-| Exact minimum 163 | **Lean + Python.** Sections 2–3. Forty modular square roots certify the earlier obstructions by quadratic reciprocity. At 163 the note gives explicit denominators. |
-| Failure of the proposed period 1444 at shift 19 | **Divisor enumeration in Python.** Section 4. The primes 21169 and 47161 are both 953 modulo 1444, yet give three and zero unordered pairs, respectively. |
-| Infinitely many examples for each prescribed prime shift | **Written proof.** Section 5. For every fixed prime $P\ge7$ with $P\equiv3\pmod4$, infinitely many eligible primes $r$ satisfy $A_{\min}(r)=P$. The proof applies [Fuchs, Hsu, Rickards, Schindler and Stange, Theorem 1.1(2)](https://arxiv.org/abs/2504.20289) to a shifted quadratic form. |
+- [ES-002 · Longest run of failures](ES-002/) — why does 240 appear? Review the transfer to a joint probability model and the large-prime estimate in [§§3–5](ES-002/draft.zh.md).
+- [ES-003 · Exceptional-set estimate](ES-003/) — a candidate coefficient below 0.393895. Review the treatment of overlapping terms and the transfer from the model to integers in [Part III](ES-003/block_v1.md).
 
-### Reproduce the finite certificates
+## Reproduce the finite checks
 
-From the repository root, with Python 3.9 or newer. No package installation or network connection is required.
+From the repository root with Python 3.9+ and no third-party packages:
 
 ```sh
-python3 ES-001/verify.py
-python3 ES-001/test_verify.py
-python3 -O ES-001/test_verify.py
+python3 verify_all.py             # finite checks for all six entries
+python3 verify_all.py --extended  # additional checks and negative control
 ```
 
-The checker uses trial division, exact integer identities and full divisor enumeration for the two period examples. Expect three `PASS` lines and ten tests passing in each mode. The tests also compare the LaTeX and Lean witness tables with the checker and reject corrupted witnesses. The infinite-family theorem is a written proof, outside the scope of the program.
+The extended run also regenerates the ES-006 early witnesses, checks the restricted ES-004 construction through one million and rejects an insufficient ES-003 certificate. For a separate kernel replay, follow [the pinned Lean instructions](ES-001/lean/). The [release record](RELEASES.md) identifies which files and claims changed.
 
-To rebuild the manuscript with Tectonic, run `cd ES-001 && tectonic main.tex`. The resulting `main.pdf` corresponds to the published `ES-001.pdf`.
-
-### Context and scope
-
-[Elsholtz and Tao, Proposition 1.6 and Section 4](https://arxiv.org/abs/1107.1010) prove a related reciprocity obstruction for Type I and Type II solutions at odd squares. This note fixes a **first denominator** and allows arbitrary positive integers for the other two. It asks which shift works first in a restricted family, not just whether a decomposition exists. The theorem used to produce infinitely many prime roots is due to Fuchs et al.; see Section 5 for the application and all congruence conditions.
-
-### Provenance and review status
-
-The project owner organized the investigation. AI systems contributed to mathematical exploration, derivations, code, checks and drafting. The manuscript identifies the external theorem used in the argument. The formalization covers the counterexample to 159. The manuscript has not undergone external peer review. No priority claim is made.
-
-Corrections and related references are welcome in [Issues](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/issues). Please include the note ID, version and the relevant claim or test.
+The project owner organized the investigation. AI systems contributed to exploration, derivations, code, validation and drafting. These manuscripts have not undergone external peer review. No priority claim is made. Please [report an error or related reference](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/issues) with the note ID, version and the specific step involved.
