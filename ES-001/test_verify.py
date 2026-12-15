@@ -1,5 +1,6 @@
 """Regression tests, including corrupted certificates, also run under python -O."""
 
+import re
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -23,6 +24,12 @@ class Certificates(unittest.TestCase):
             start = 3 + 40*i
             self.assertEqual(label.strip(), rf'${start},{start+4},\ldots,{start+36}$')
             self.assertEqual(tuple(map(int, values)), v.ROOTS[10*i:10*i+10])
+
+    def test_lean_and_python_use_same_witnesses(self):
+        src = (Path(__file__).parent / 'lean' / 'ES001.lean').read_text(encoding='utf-8')
+        self.assertIn(f'def R : ℕ := {v.R}', src)
+        block = src.split('def roots : List ℕ :=', 1)[1].split(']', 1)[0]
+        self.assertEqual(tuple(map(int, re.findall(r'\d+', block))), v.ROOTS)
 
     def test_period(self):
         self.assertEqual(v.verify_period(), [3, 0])

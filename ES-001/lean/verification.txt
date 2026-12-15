@@ -1,0 +1,31 @@
+ES-001 | v0.2.0 | 2026-12-15 | Local verification record
+
+Scope: counterexample to the proposed shift bound 159, exact minimum 163.
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (v4.36.0).
+
+Ran check.sh in a separate directory with Lake path overrides for local
+copies of the pinned dependencies and precompiled Mathlib imports.
+No edits to the project sources or audit script in the test copy.
+leanchecker mode: replay the new declarations of each module against its
+imports. This does not recheck the entire Mathlib dependency graph.
+
+Console output:
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ES001.lean: compiled
+'ES001.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001Audit.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001Audit.no_uniform_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ES001
+replaying Audit
+PASS: Lean statements, axiom reports and both module replays.
+
+Final process exit code: 0
+
+SHA-256 (from ES-001/lean/):
+5fe0ecb994e8b40d478f99ef133dc4457a89c164e07a9f0f13b597501549a277  ES001.lean
+bd324419d8097a9ba936184f93887d645f70e41ed1e63e33d1a39e738087ea03  Audit.lean
+55cc0999bd098d5b82d57f9e16382e0434d0920819c0c0d9988cecb52356fb0b  check.sh
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+0ec2552c55e9976df37d8db5923992e531dda6f36ed8ead4475563961c4740c6  lake-manifest.json
+7f11037df76d8a4e5a95a5758b63f39f97873bb7b196e3bca3a021f37b160bc8  lakefile.toml

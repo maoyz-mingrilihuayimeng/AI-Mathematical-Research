@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \lhead{\small\sffamily\color{ink}AI Mathematical Research\quad /\quad Number theory}
 \rhead{\small\sffamily\color{accent}\textbf{ES-001}}
-\lfoot{\footnotesize\sffamily\color{ink}Research note\quad /\quad v0.1.0\quad /\quad 15 December 2026}
+\lfoot{\footnotesize\sffamily\color{ink}Research note\quad /\quad v0.2.0\quad /\quad 15 December 2026}
 \rfoot{\small\sffamily\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
@@ -36,6 +36,8 @@ Call $A$ successful if there are positive integers $y,z$ with
  \frac4{r^2}=\frac1{x_A}+\frac1y+\frac1z,\qquad\text{equivalently}\qquad \frac A M=\frac1y+\frac1z. \tag{1}
 \]
 Write $\amin(r)$ for the least successful shift, or $+\infty$ if none exists. We study the size of this shift on $\mathcal R$, not the existence problem for all denominators in the Erd\H{o}s--Straus conjecture.
+
+A related reciprocity obstruction for Type I and Type II solutions at odd squares appears in [3, Proposition 1.6]. Here we fix the first denominator and allow arbitrary positive $y,z$.
 
 \heading{2. An obstruction from quadratic reciprocity}
 \textbf{Lemma.} If $\gcd(r,A)=1$ and the Jacobi symbol $\J r A=1$, then $A$ fails.
@@ -129,5 +131,7 @@ Every prime divisor of any admissible $A<P$ is now a prime modulo which $r$ is $
 
 [2] E. Fuchs, C. Hsu, J. Rickards, D. Schindler and K. E. Stange, \href{https://arxiv.org/abs/2504.20289}{\emph{Primes represented by shifted quadratic forms: on primitivity and congruence classes}}, arXiv:2504.20289, Theorem 1.1(2).
 
-\textbf{Scope.} The accompanying \texttt{verify.py} checks the finite certificates in Sections 3 and 4. Section 5 is a mathematical argument using [2]. AI tools assisted with exploration, derivations, code and drafting. This version has not undergone external peer review or Lean verification.\par}
+[3] C. Elsholtz and T. Tao, \href{https://arxiv.org/abs/1107.1010}{\emph{Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions}}, arXiv:1107.1010, Proposition 1.6 and Section 4.
+
+\textbf{Formal scope.} Lean 4.36.0 checks the obstruction used here and the exact minimum in Section 3 (\href{https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/tree/v0.2.0/ES-001/lean}{\texttt{ES001.counterexample}}). The program \texttt{verify.py} checks the finite certificates in Sections 3 and 4. Sections 4 and 5 are outside the Lean proof. The argument in Section 5 uses [2]. AI tools assisted with the research, code and drafting. This manuscript has not undergone external peer review.\par}
 \end{document}

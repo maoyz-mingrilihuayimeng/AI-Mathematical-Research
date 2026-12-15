@@ -8,3 +8,9 @@ __pycache__/
 *.out
 *.synctex.gz
 *.xdv
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
