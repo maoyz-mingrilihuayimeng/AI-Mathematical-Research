@@ -10,15 +10,15 @@
 
 For a [specified family of primes](ES-001/README.md), fix $x=(r^2+A)/4$ and ask whether $4/r^2$ can be written as $1/x+1/y+1/z$ with positive integer denominators. The example above refutes a proposed uniform bound of 159 on the smallest successful shift. **Lean verifies the exact minimum 163**, including exclusion of every smaller shift without any search cutoff on $y,z$.
 
-[Read the paper](ES-001/ES-001.pdf) · [View the Lean proof](ES-001/lean/ES001.lean) · [Audit the statement](ES-001/lean/Audit.lean) · [Reproduce it](ES-001/lean/)
+[Paper · v0.4.0](ES-001/ES-001.pdf) · [Exact minimum](ES-001/lean/ES001.lean) · [Period counterexample](ES-001/lean/Period.lean) · [Formal scope and replay](ES-001/lean/)
 
-The paper also gives a written argument that these minima are unbounded. That argument and the period example are outside the Lean result. These notes concern restricted questions about the Erdős–Straus equation, not a solution of the full conjecture.
+**What changed in v0.4.0?** Lean now verifies the two counts at shift 19 (three versus zero) and the [progression construction](ES-001/lean/Prescription.lean). The [proof of unboundedness](ES-001/lean/Density.lean) takes one explicit input: a prime-counting result for a shifted quadratic form. The external theorem itself is not formalized here. This work concerns the size of a shift in a restricted family, not a solution to the full Erdős–Straus conjecture.
 
 ## Explore the collection
 
 | Note | Question and result | Evidence |
 | :--- | :--- | :--- |
-| [ES-001](ES-001/) | A prime square with exact minimum **163** | [Lean verification](ES-001/lean/verification.txt) of the counterexample · [paper](ES-001/ES-001.pdf) |
+| [ES-001](ES-001/) | Exact minimum **163** and failure of period **1444** | [Lean audit](ES-001/lean/SectionAudit.lean) · [Section 5 hypothesis](ES-001/lean/Density.lean#L28) · [local replay](ES-001/lean/sections-verification.txt) |
 | [ES-004](ES-004/) | How can two complementary indices enumerate the same solutions? | Proof manuscript · [2,363 solutions](ES-004/solutions.csv) checked by two enumerations |
 | [ES-005](ES-005/) | A 142-digit prime with one denominator shared across **22** consecutive positions | [Exact certificate](ES-005/first22.json) and [standalone checker](ES-005/verify.py) |
 | [ES-006](ES-006/) | Same residue but opposite outcomes at shift 59 | Data appendix · [2,065 pairs](ES-006/verify.py) and [the earlier-shift limitation](ES-006/earlier.csv) |

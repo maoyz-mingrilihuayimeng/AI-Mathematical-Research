@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \lhead{\small\sffamily\color{ink}AI Mathematical Research\quad /\quad Number theory}
 \rhead{\small\sffamily\color{accent}\textbf{ES-001}}
-\lfoot{\footnotesize\sffamily\color{ink}Research note\quad /\quad v0.2.0\quad /\quad 15 December 2026}
+\lfoot{\footnotesize\sffamily\color{ink}Research note\quad /\quad v0.4.0\quad /\quad 15 December 2026}
 \rfoot{\small\sffamily\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
@@ -120,7 +120,7 @@ We use Fuchs, Hsu, Rickards, Schindler and Stange [2, Theorem 1.1(2)] with $f(u,
 \[
  r=4f(u,v)-3,\qquad \gcd(u,v)=1,\qquad r\equiv a\pmod W.
 \]
-Discard the finitely many $r\le P$. To see that $r\in\mathcal R$, put $c=f(u,v)$. Coprimality makes $c$ odd, and $3\nmid c$ since otherwise $3\mid r$. If a prime $\ell\equiv2\pmod3$ divided $c$, then $v$ would be invertible modulo $\ell$, and $u/v$ would solve $t^2+t+1=0$ in $\mathbb F_\ell$. This gives an element of order three, contradicting $3\nmid\ell-1$. Thus all prime factors of $c$ are $1$ modulo $3$, giving $r\equiv1\pmod{24}$.
+Since $P\mid r+1$, we have $r\ge P-1>3$. To see that $r\in\mathcal R$, put $c=f(u,v)$. Coprimality makes $c$ odd, and $3\nmid c$ since otherwise $3\mid r$. If a prime $\ell\equiv2\pmod3$ divided $c$, then $v$ would be invertible modulo $\ell$, and $u/v$ would solve $t^2+t+1=0$ in $\mathbb F_\ell$. This gives an element of order three, contradicting $3\nmid\ell-1$. Thus all prime factors of $c$ are $1$ modulo $3$, giving $r\equiv1\pmod{24}$.
 
 Every prime divisor of any admissible $A<P$ is now a prime modulo which $r$ is $1$: for $3$ this follows from $r\equiv1\pmod{24}$, and for larger primes from the choice of $a$. Hence $\J r A=1$, and the lemma excludes $A$. At $P$ use $x=(r^2+P)/4$, $y=rx(r+1)/P$ and $z=ry$ as in Section 3. Since $P\mid r+1$, this is a solution. Finally there are arbitrarily large primes $3$ modulo $4$.
 \end{proof}
@@ -133,5 +133,7 @@ Every prime divisor of any admissible $A<P$ is now a prime modulo which $r$ is $
 
 [3] C. Elsholtz and T. Tao, \href{https://arxiv.org/abs/1107.1010}{\emph{Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions}}, arXiv:1107.1010, Proposition 1.6 and Section 4.
 
-\textbf{Formal scope.} Lean 4.36.0 checks the obstruction used here and the exact minimum in Section 3 (\href{https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/tree/v0.2.0/ES-001/lean}{\texttt{ES001.counterexample}}). The program \texttt{verify.py} checks the finite certificates in Sections 3 and 4. Sections 4 and 5 are outside the Lean proof. The argument in Section 5 uses [2]. AI tools assisted with the research, code and drafting. This manuscript has not undergone external peer review.\par}
+\textbf{Lean verification.} The \href{https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/tree/v0.4.0/ES-001/lean}{Lean 4.36.0 sources} verify the exact minimum in Section 3, the two counts and the period counterexample in Section 4, and the progression construction in Section 5. For the counting bound, infinitude and unboundedness, the Lean proofs take \texttt{ShiftedFormInput} as an explicit hypothesis. This is the specialization of [2, Theorem 1.1(2)] above. The proof of that external theorem is outside this formalization.
+
+\textbf{Review status.} The program \texttt{verify.py} checks the finite certificates in Sections 3 and 4. AI tools assisted with the research, code and drafting. This manuscript has not undergone external peer review.\par}
 \end{document}

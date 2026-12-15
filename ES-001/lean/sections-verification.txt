@@ -1,0 +1,56 @@
+ES-001 | 第 4、5 节 · 本机复核记录 | 2026-12-15
+
+Lean 4.36.0 (macOS arm64)
+Mathlib v4.36.0: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+第 4 节：同余素数、全部无序解的 3 / 0 计数及周期 1444 反例。
+第 5 节：progression 的构造不使用外部素数分布假设。
+计数下界、无穷多性与无界性只在 ShiftedFormInput 前提下推出。
+输入为 arXiv:2504.20289 定理 1.1(2) 的特例，外部定理自身未形式化。
+检查定理类型可参阅 Density.lean 及 SectionAudit.lean；公理列表不列出显式参数。
+
+从独立干净目录运行 lake env sh check_sections.sh，使用 Lake 的本机路径覆盖
+指向相同锁定版本和已编译的 Mathlib 依赖。脚本从源码依次编译以下五个模块，
+然后以 leanchecker 分别对其新增声明进行重放；未从零重建整个 Mathlib。
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ES001: compiled
+Period: compiled
+Prescription: compiled
+Density: compiled
+'ES001.period19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.no_period_1444' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.prescribed_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.prescribed_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES001.minima_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionAudit.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionAudit.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionAudit.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionAudit.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectionAudit.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+SectionAudit: compiled
+replaying ES001
+ES001: kernel replay passed
+replaying Period
+Period: kernel replay passed
+replaying Prescription
+Prescription: kernel replay passed
+replaying Density
+Density: kernel replay passed
+replaying SectionAudit
+SectionAudit: kernel replay passed
+PASS: Section 4 counts and collision; Section 5 reduction conditional on ShiftedFormInput.
+
+Final exit code: 0
+
+SHA-256 (relative to ES-001/lean):
+5fe0ecb994e8b40d478f99ef133dc4457a89c164e07a9f0f13b597501549a277  ES001.lean
+1179be5a8726c1096bc8eb34b804cdc8c82169f95527b9352a8e8777299612a5  Period.lean
+811093799cdc2fe1a8b745fb737df1924e6316f0e01b61128e8ae483ea2350a8  Prescription.lean
+a1cc2dc1689d06dce673a1f4ed8634fc533a8b914ef318895f5892e491587fe0  Density.lean
+d84f3875716421a05e23912789f4d4ed840f73188576f301499b373e026e441f  SectionAudit.lean
+1b5e60215ab68a56dea0074c62bfb7db81f63bc0c239e78315bb0dbcec1f0b46  check_sections.sh
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+0ec2552c55e9976df37d8db5923992e531dda6f36ed8ead4475563961c4740c6  lake-manifest.json
+7f11037df76d8a4e5a95a5758b63f39f97873bb7b196e3bca3a021f37b160bc8  lakefile.toml

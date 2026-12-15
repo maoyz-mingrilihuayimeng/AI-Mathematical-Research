@@ -2,9 +2,17 @@
 
 [Collection](README.md) · [中文主页](README_CN.md) · [GitHub Releases](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/releases)
 
-## v0.3.0 · 2026-12-15 · Collection edition
+## v0.4.0 · 2026-12-15 · Extended Lean formalization of ES-001
 
-This is a collection release. The ES-001 paper and Lean proof remain at v0.2.0. Their scope has not changed.
+- **Section 4:** [Period.lean](ES-001/lean/Period.lean) verifies the exact 3 versus 0 count at shift 19 and refutes the proposed period 1444.
+- **Section 5:** [Prescription.lean](ES-001/lean/Prescription.lean) builds the progression without an analytic premise. [Density.lean](ES-001/lean/Density.lean) proves the distribution consequences given `ShiftedFormInput`. The cited prime-distribution theorem remains external.
+- **Reproducibility:** [SectionAudit.lean](ES-001/lean/SectionAudit.lean) expands the new statements. The [CI entry point](ES-001/lean/check.sh) checks 15 axiom reports and six module replays. See the [local extension record](ES-001/lean/sections-verification.txt) and [revised paper](ES-001/ES-001.pdf).
+
+本版扩展 ES-001 的 Lean 复核：第 4 节完成周期反例和精确计数；第 5 节完成同余类构造，并在显式外部前提下推出数量下界、无穷多性与无界性。其余研究条目的审查状态保持不变。
+
+## [v0.3.0](https://github.com/maoyz-mingrilihuayimeng/AI-Mathematical-Research/releases/tag/v0.3.0) · 2026-12-15 · Collection edition
+
+This collection release retained the v0.2.0 ES-001 paper and formalization.
 
 | ID | Added in this release | Review boundary |
 | --- | --- | --- |
